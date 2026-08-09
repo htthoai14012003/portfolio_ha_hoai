@@ -1,10 +1,8 @@
 import { useEffect, useState, type SVGProps, type SyntheticEvent } from 'react'
+import portraitImage from './assets/anh-ca-nha/1786204907418_187940440194321317_8205378504246213857_71599ad51d9fef054147053a77e90e40.jpg'
+import aboutImage from './assets/anh-ca-nha/1786204907458_187940440194321317_8205378504246213857_ff6e7b71837ba27702dbc3eb27c435d9.jpg'
 import './App.css'
 
-const portraitImage =
-  'https://images.pexels.com/photos/9158368/pexels-photo-9158368.jpeg?auto=compress&dpr=1&h=1400&w=1050'
-const studyImage =
-  'https://images.pexels.com/photos/8731908/pexels-photo-8731908.jpeg?auto=compress&dpr=1&h=1000&w=1400'
 const seoulImage =
   'https://images.unsplash.com/photo-1583827652133-aa2934a0cea3?auto=format&fit=crop&w=1800&q=85'
 
@@ -196,10 +194,10 @@ function App() {
           </a>
 
           <nav className="desktop-nav" aria-label="Điều hướng chính">
+            <a href="#chung-chi">Chứng chỉ</a>
             <a href="#gioi-thieu">Giới thiệu</a>
             <a href="#hanh-trinh">Hành trình</a>
             <a href="#nang-luc">Năng lực</a>
-            <a href="#chung-chi">Chứng chỉ</a>
           </nav>
 
           <a className="nav-cta" href="#lien-he">
@@ -222,10 +220,10 @@ function App() {
 
         <div className={`mobile-nav-wrap${menuOpen ? ' is-open' : ''}`} id="mobile-navigation">
           <nav className="mobile-nav" aria-label="Điều hướng trên điện thoại">
-            <a href="#gioi-thieu" onClick={closeMenu}>Giới thiệu <span>01</span></a>
-            <a href="#hanh-trinh" onClick={closeMenu}>Hành trình <span>02</span></a>
-            <a href="#nang-luc" onClick={closeMenu}>Năng lực <span>03</span></a>
-            <a href="#chung-chi" onClick={closeMenu}>Chứng chỉ <span>04</span></a>
+            <a href="#chung-chi" onClick={closeMenu}>Chứng chỉ <span>01</span></a>
+            <a href="#gioi-thieu" onClick={closeMenu}>Giới thiệu <span>02</span></a>
+            <a href="#hanh-trinh" onClick={closeMenu}>Hành trình <span>03</span></a>
+            <a href="#nang-luc" onClick={closeMenu}>Năng lực <span>04</span></a>
             <a href="#lien-he" onClick={closeMenu}>Kết nối <span>05</span></a>
           </nav>
         </div>
@@ -274,10 +272,9 @@ function App() {
               <div className="portrait-frame">
                 <img
                   src={portraitImage}
-                  alt="Ảnh chân dung minh họa cho portfolio của Thu Hoài"
+                  alt="Hà Thị Thu Hoài bên những bó hoa nhiều màu"
                   onError={hideBrokenImage}
                 />
-                <span className="image-note">Ảnh minh họa</span>
               </div>
               <div className="floating-card topik-card">
                 <div className="topik-seal">4</div>
@@ -316,11 +313,64 @@ function App() {
           </div>
         </section>
 
+        <section className="section certificate-section" id="chung-chi">
+          <div className="container certificate-grid">
+            <div className="certificate-visual" data-reveal>
+              <div className="certificate-shadow" />
+              <div className="certificate-paper">
+                <div className="certificate-topline">
+                  <div className="certificate-logo">TOPIK</div>
+                  <span>한국어능력시험</span>
+                </div>
+                <div className="certificate-center">
+                  <p>Test of Proficiency in Korean</p>
+                  <span className="certificate-level-label">Level</span>
+                  <strong>4</strong>
+                  <h3>HÀ THỊ THU HOÀI</h3>
+                  <small>Chứng chỉ năng lực tiếng Hàn</small>
+                </div>
+                <div className="certificate-footer-line">
+                  <span>TOPIK II</span>
+                  <span>중급 · Intermediate</span>
+                </div>
+                <div className="certificate-watermark">BẢN MINH HỌA</div>
+              </div>
+              <div className="certificate-caption">
+                <span>Gợi ý</span>
+                <p>Thay khung này bằng ảnh chứng chỉ thật khi bạn sẵn sàng.</p>
+              </div>
+            </div>
+
+            <div className="certificate-copy" data-reveal>
+              <p className="section-kicker"><span>01</span> Chứng chỉ</p>
+              <p className="certificate-korean">한국어능력시험</p>
+              <h2>TOPIK II<br /><strong>Cấp độ 4</strong></h2>
+              <p className="certificate-description">
+                Cột mốc ghi nhận quá trình học tiếng Hàn từ năm 2022 và là động lực để mình tiếp tục chinh phục những mục tiêu cao hơn.
+              </p>
+              <div className="certificate-facts">
+                <div>
+                  <span>Chứng nhận</span>
+                  <strong>TOPIK</strong>
+                </div>
+                <div>
+                  <span>Cấp độ</span>
+                  <strong>Level 4</strong>
+                </div>
+              </div>
+              <a className="text-link certificate-link" href="#lien-he">
+                Cùng kết nối với mình
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
         <section className="section about-section" id="gioi-thieu">
           <div className="container">
             <header className="section-heading split-heading" data-reveal>
               <div>
-                <p className="section-kicker"><span>01</span> Giới thiệu</p>
+                <p className="section-kicker"><span>02</span> Giới thiệu</p>
                 <h2>Một chút về Hoài</h2>
               </div>
               <p className="heading-korean">저를 소개합니다</p>
@@ -330,11 +380,10 @@ function App() {
               <div className="about-visual" data-reveal>
                 <div className="study-image">
                   <img
-                    src={studyImage}
-                    alt="Ảnh minh họa một sinh viên đang đọc sách"
+                    src={aboutImage}
+                    alt="Hà Thị Thu Hoài cầm hoa trong công viên"
                     onError={hideBrokenImage}
                   />
-                  <span className="image-note image-note-light">Ảnh minh họa</span>
                 </div>
                 <div className="blue-quote">
                   <span className="quote-mark">“</span>
@@ -381,7 +430,7 @@ function App() {
           <span className="journey-character" aria-hidden="true">길</span>
           <div className="container">
             <header className="section-heading journey-heading" data-reveal>
-              <p className="section-kicker section-kicker-light"><span>02</span> Hành trình</p>
+              <p className="section-kicker section-kicker-light"><span>03</span> Hành trình</p>
               <div className="journey-title-row">
                 <h2>Từng bước tạo nên<br />một hành trình.</h2>
                 <p>배움에는 끝이 없다<br /><span>Việc học không có điểm kết thúc.</span></p>
@@ -412,7 +461,7 @@ function App() {
           <div className="container">
             <header className="section-heading capability-heading" data-reveal>
               <div>
-                <p className="section-kicker"><span>03</span> Năng lực</p>
+                <p className="section-kicker"><span>04</span> Năng lực</p>
                 <h2>Nền tảng mình đang có</h2>
               </div>
               <p>
@@ -452,59 +501,6 @@ function App() {
           </div>
         </section>
 
-        <section className="section certificate-section" id="chung-chi">
-          <div className="container certificate-grid">
-            <div className="certificate-visual" data-reveal>
-              <div className="certificate-shadow" />
-              <div className="certificate-paper">
-                <div className="certificate-topline">
-                  <div className="certificate-logo">TOPIK</div>
-                  <span>한국어능력시험</span>
-                </div>
-                <div className="certificate-center">
-                  <p>Test of Proficiency in Korean</p>
-                  <span className="certificate-level-label">Level</span>
-                  <strong>4</strong>
-                  <h3>HÀ THỊ THU HOÀI</h3>
-                  <small>Chứng chỉ năng lực tiếng Hàn</small>
-                </div>
-                <div className="certificate-footer-line">
-                  <span>TOPIK II</span>
-                  <span>중급 · Intermediate</span>
-                </div>
-                <div className="certificate-watermark">BẢN MINH HỌA</div>
-              </div>
-              <div className="certificate-caption">
-                <span>Gợi ý</span>
-                <p>Thay khung này bằng ảnh chứng chỉ thật khi bạn sẵn sàng.</p>
-              </div>
-            </div>
-
-            <div className="certificate-copy" data-reveal>
-              <p className="section-kicker"><span>04</span> Chứng chỉ</p>
-              <p className="certificate-korean">한국어능력시험</p>
-              <h2>TOPIK II<br /><strong>Cấp độ 4</strong></h2>
-              <p className="certificate-description">
-                Cột mốc ghi nhận quá trình học tiếng Hàn từ năm 2022 và là động lực để mình tiếp tục chinh phục những mục tiêu cao hơn.
-              </p>
-              <div className="certificate-facts">
-                <div>
-                  <span>Chứng nhận</span>
-                  <strong>TOPIK</strong>
-                </div>
-                <div>
-                  <span>Cấp độ</span>
-                  <strong>Level 4</strong>
-                </div>
-              </div>
-              <a className="text-link certificate-link" href="#lien-he">
-                Cùng kết nối với mình
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-        </section>
-
         <section className="contact-section" id="lien-he">
           <div className="contact-pattern" aria-hidden="true">함께</div>
           <div className="container contact-inner" data-reveal>
@@ -515,14 +511,22 @@ function App() {
             </p>
 
             <div className="contact-row">
-              <div className="contact-placeholder">
+              <a
+                className="contact-placeholder contact-link"
+                href="mailto:htthoai14012003@gmail.com"
+                aria-label="Gửi email cho Hà Thị Thu Hoài"
+              >
                 <span>Email</span>
-                <strong>Cập nhật sau</strong>
-              </div>
-              <div className="contact-placeholder">
+                <strong>htthoai14012003@gmail.com</strong>
+              </a>
+              <a
+                className="contact-placeholder contact-link"
+                href="tel:0347520478"
+                aria-label="Gọi cho Hà Thị Thu Hoài theo số 0347 520 478"
+              >
                 <span>Số điện thoại</span>
-                <strong>Cập nhật sau</strong>
-              </div>
+                <strong>0347 520 478</strong>
+              </a>
               <a className="back-to-top" href="#top">
                 Trở về đầu trang
                 <ArrowUpRight />
@@ -544,9 +548,7 @@ function App() {
           </div>
           <p className="footer-copy">© 2026 Hà Thị Thu Hoài</p>
           <p className="photo-credits">
-            Ảnh minh họa từ{' '}
-            <a href="https://www.pexels.com/photo/female-student-carrying-books-9158368/" target="_blank" rel="noreferrer">Pexels</a>
-            {' '}và{' '}
+            Ảnh Seoul từ{' '}
             <a href="https://unsplash.com/photos/aerial-view-of-city-buildings-during-daytime--U7uNzuT5ps" target="_blank" rel="noreferrer">Unsplash</a>
           </p>
         </div>
