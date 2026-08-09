@@ -1,7 +1,6 @@
 .site-shell {
   position: relative;
   width: 100%;
-  overflow: clip;
   background: var(--paper);
 }
 
@@ -35,6 +34,7 @@
   height: 78px;
   background: rgba(250, 253, 255, 0.86);
   border-bottom: 1px solid rgba(17, 76, 144, 0.09);
+  -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
 }
 
@@ -1179,6 +1179,7 @@
 }
 
 .certificate-section {
+  overflow: hidden;
   background: #fff;
 }
 
@@ -1515,6 +1516,10 @@
   gap: 12px;
 }
 
+.contact-row > * {
+  min-width: 0;
+}
+
 .contact-placeholder {
   position: relative;
   min-height: 80px;
@@ -1536,6 +1541,9 @@
 }
 
 .contact-placeholder strong {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-size: 13px;
   font-weight: 550;
 }
@@ -2183,20 +2191,25 @@
 
   .certificate-visual {
     min-height: 455px;
-    padding: 12px 10px 68px 0;
+    min-width: 0;
+    padding: 12px 0 68px;
+    overflow: hidden;
   }
 
   .certificate-paper {
+    width: 100%;
     min-height: 375px;
     padding: 24px 21px 21px;
     border-radius: 18px;
+    transform: none;
   }
 
   .certificate-shadow {
     top: 32px;
-    right: -5px;
+    right: 8px;
     bottom: 52px;
-    left: 24px;
+    left: 18px;
+    transform: rotate(2deg);
   }
 
   .certificate-center > strong {

@@ -161,14 +161,21 @@ function App() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setMenuOpen(false)
     }
+    const preventBackgroundScroll = (event: TouchEvent) => {
+      if (menuOpen) event.preventDefault()
+    }
+
     window.addEventListener('keydown', closeOnEscape)
+    if (menuOpen) {
+      document.addEventListener('touchmove', preventBackgroundScroll, { passive: false })
+    }
+
     return () => {
-      document.body.style.overflow = ''
       window.removeEventListener('keydown', closeOnEscape)
+      document.removeEventListener('touchmove', preventBackgroundScroll)
     }
   }, [menuOpen])
 
@@ -218,16 +225,17 @@ function App() {
           </button>
         </div>
 
-        <div className={`mobile-nav-wrap${menuOpen ? ' is-open' : ''}`} id="mobile-navigation">
-          <nav className="mobile-nav" aria-label="Điều hướng trên điện thoại">
-            <a href="#chung-chi" onClick={closeMenu}>Chứng chỉ <span>01</span></a>
-            <a href="#gioi-thieu" onClick={closeMenu}>Giới thiệu <span>02</span></a>
-            <a href="#hanh-trinh" onClick={closeMenu}>Hành trình <span>03</span></a>
-            <a href="#nang-luc" onClick={closeMenu}>Năng lực <span>04</span></a>
-            <a href="#lien-he" onClick={closeMenu}>Kết nối <span>05</span></a>
-          </nav>
-        </div>
       </header>
+
+      <div className={`mobile-nav-wrap${menuOpen ? ' is-open' : ''}`} id="mobile-navigation">
+        <nav className="mobile-nav" aria-label="Điều hướng trên điện thoại">
+          <a href="#chung-chi" onClick={closeMenu}>Chứng chỉ <span>01</span></a>
+          <a href="#gioi-thieu" onClick={closeMenu}>Giới thiệu <span>02</span></a>
+          <a href="#hanh-trinh" onClick={closeMenu}>Hành trình <span>03</span></a>
+          <a href="#nang-luc" onClick={closeMenu}>Năng lực <span>04</span></a>
+          <a href="#lien-he" onClick={closeMenu}>Kết nối <span>05</span></a>
+        </nav>
+      </div>
 
       <main id="main-content">
         <section className="hero-section" id="top">
