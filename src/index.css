@@ -1,0 +1,97 @@
+:root {
+  --ink: #0a2345;
+  --ink-soft: #1f3a5b;
+  --muted: #60758f;
+  --blue: #1769e8;
+  --blue-dark: #0d4fbd;
+  --sky: #74c6ff;
+  --ice: #eaf4ff;
+  --mist: #f4f8fd;
+  --paper: #ffffff;
+  --navy: #071d3e;
+  --line: rgba(24, 76, 139, 0.14);
+  --shadow: 0 28px 70px rgba(13, 63, 129, 0.13);
+  --font-sans: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
+  --font-korean: 'Noto Sans KR', 'Be Vietnam Pro', sans-serif;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--mist);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 92px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--mist);
+}
+
+body,
+button,
+a {
+  font-family: var(--font-sans);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  border: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+p,
+h1,
+h2,
+h3,
+dl,
+dd {
+  margin: 0;
+}
+
+::selection {
+  color: #fff;
+  background: var(--blue);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
